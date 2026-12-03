@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Structural Obstructions, Spectral Valuation Dynamics, Exact Box Classifications to 10^16, and Unconditional omega(n) >= 14 for Unitary Perfect Numbers (Erdős Problem #1052)"
+message: "If you use this research, code, proof certificates, or Lean 4 formalizations, please cite it as below."
+type: software
+authors:
+  - family-names: "Mujtaba"
+    given-names: "Nawaf"
+    alias: "Epiqplayz"
+repository-code: "https://github.com/Epiqplayz/erdos-1052-unitary-perfect-obstructions"
+version: "1.0.0"
+date-released: "2026-12-02"
+license: MIT
+keywords:
+  - "Erdős Problem 1052"
+  - "unitary perfect numbers"
+  - "number theory"
+  - "Farkas certificates"
+  - "CP-SAT"
+  - "Lean 4"
+  - "computational number theory"

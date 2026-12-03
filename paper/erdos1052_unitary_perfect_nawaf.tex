@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathptmx}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary]{hyperref}
+
+\definecolor{primary}{RGB}{20,58,112}
+\setlength{\parskip}{5.5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\textbf{\color{primary}Structural Obstructions, Spectral Valuation Dynamics, Exact Box Classifications to $10^{16}$, and Unconditional $\omega(n) \ge 14$ for Unitary Perfect Numbers (Erd\H{o}s Problem \#1052)}}
+\author{Nawaf Mujtaba\thanks{Independent researcher. Prepared with transparent AI-assisted mathematical synthesis, exact integer/rational verification, and Lean~4 formalization; full attribution, source code, certificates, and SHA-256 manifests are provided in the accompanying repository.}}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A positive integer $n = \prod_{i=1}^k q_i$ ($q_i = p_i^{a_i}$ distinct prime powers) is \emph{unitary perfect} if $\sigma^*(n) = \prod_{i=1}^k (q_i + 1) = 2n$. Erd\H{o}s Problem~\#1052 asks whether only finitely many unitary perfect numbers exist beyond the five known examples ($6, 60, 90, 87{,}360$, and Wall's $24$-digit $N_5$). We establish new unconditional structural theorems, sharp double-exponential upper bounds, exact integer-certified computational records, and five formal impossibility barriers: (1) a \emph{Maximal-Component Trichotomy} proving $q_{\max} \in \{2^a,\, p^e\,(e\ge 2),\, F_m = 2^{2^m}+1\}$; (2) an exact \emph{Valuation-Matrix Log-Potential \& Neumann Contraction Theorem}, $(I - P)\mathbf{h}_{\mathrm{odd}} = \mathbf{m}_0 \ln 2 - \boldsymbol{\varepsilon}_{\mathrm{odd}}$, with $\rho(P) < 1$ unconditionally, $P_{V_1, V_1}$ strictly lower-triangular (nilpotent), and every odd valuation cycle forced through $V_{\ge 2}(n)$; (3) unconditional two-sided bounds on the bidirectional peeling core, $2\lfloor \log_2(B-1)\rfloor - 2 \le |\mathcal{C}(B)| \le (\frac{1}{\ln 2} + o(1)) B^{1/2}$; (4) \emph{Mersenne-Supplier Forcing}, global conservation $E(n) + S_{\mathcal{M}}(n) + \mathbf{1}_{3\parallel n} \ge \Omega_{\mathrm{odd}}(2^a+1)$, \emph{Decoupling Lemma} $(2D-N)2^a = N$, and \emph{Squarefree Odd-Support Bounds} ($|V_1(n)| \ge 15, 87, 1{,}490$); (5) a $10^9\times$ extension of the exact component-box frontier to $B = 10^{16}$ ($3{,}069$ survivors, dual-engine certified, proving $\max q_i > 10^{16}$ and excluding unitary $2^s$-multiperfect numbers for $s \ge 2$); (6) unconditional improvement of Wall's (1988) $\omega(n) \ge 10$ bound by $+4$ to $\omega(n) \ge 14$ alongside $19$ unbounded fixed-$v_2(n)$ closures ($a \in \{1..15,17,19,21,23\}$); (7) zero-trust pure-integer Farkas dual records proving $3\nmid n \implies a \ge 5{,}692, n > 10^{25{,}385}$ ($|V_{\ge 2}| \ge 3$), $\gcd(n,15)=1 \implies n > 10^{415{,}145}$, and $\Delta_2(n)=0\,(n\ne 90) \implies a \ge 860, n > 10^{5{,}372}$; (8) a $5$-case mod-$3$ refinement of Goto's (2007) upper bound to $n < 2^{0.437239 \cdot 2^{\omega(n)}}$ and $n < 2^{0.523721 \cdot 2^{v_2(n)}}$; and (9) a proof of \emph{Global $abc$ Odd-Part Cancellation}, showing why even the $abc$ conjecture, $S$-unit counting, and finite-prime LP/MILP relaxations cannot directly establish global finiteness.
+\end{abstract}
+
+\section{Introduction and Problem Status}
+Let $n = \prod_{i=1}^k q_i$ ($q_i = p_i^{a_i}$) be a positive integer. A divisor $d \mid n$ is \emph{unitary} ($d \parallel n$) if $\gcd(d, n/d) = 1$, and $\sigma^*(n) = \prod_{i=1}^k (q_i + 1)$. Subbarao and Warren~\cite{SubbaraoWarren1966} defined \emph{unitary perfect numbers} (UPNs) by $\sigma^*(n) = 2n$:
+\begin{equation}\label{eq:master}
+\prod_{i=1}^k (q_i + 1) = 2\prod_{i=1}^k q_i
+\qquad\Longleftrightarrow\qquad
+\prod_{i=1}^k \left(1 + \frac{1}{q_i}\right) = 2.
+\end{equation}
+Only five UPNs are known (OEIS \texttt{A002827}): $6, 60, 90, 87{,}360$, and Wall's $24$-digit $N_5 = 2^{18}\cdot 3\cdot 5^4\cdot 7\cdot 11\cdot 13\cdot 19\cdot 37\cdot 79\cdot 109\cdot 157\cdot 313$~\cite{Wall1975}. Erd\H{o}s and Graham~\cite{ErdosGraham1980} asked whether the set $\mathcal{U}$ of UPNs is finite (Erd\H{o}s Problem~\#1052; Guy~\cite{Guy2004}, B3). Writing $n = 2^a m$ ($m = \prod_{i=1}^r p_i^{e_i}$ odd, $r = \omega_{\mathrm{odd}}(n) = \omega(n) - 1$), exact valuation balance reads:
+\begin{equation}\label{eq:valbal}
+\sum_{i=1}^r v_2(q_i + 1) = a + 1 \quad (r \le a + 1),
+\qquad
+v_s(2^a + 1) + \sum_{i=1}^r v_s(q_i + 1) = v_s(n) = e_s.
+\end{equation}
+By Subbarao and Warren~\cite{SubbaraoWarren1966}, finitely many UPNs exist for each fixed $\omega(n)$ and each fixed $v_2(n)$, so $|\mathcal{U}| < \infty \iff \sup_{n \in \mathcal{U}} \omega(n) < \infty \iff \sup_{n \in \mathcal{U}} v_2(n) < \infty$.
+
+\takeaway{Problem Status}{Erd\H{o}s Problem~\#1052 remains \textbf{OPEN}. This work presents independently verifiable unconditional structural theorems, exact integer-certified computational records, Lean~4 formalizations, and five formal barrier proofs explaining why global finiteness requires new shifted-smooth analytic number theory.}
+
+\section{Unconditional Structural, Spectral, and Core-Growth Theorems}
+
+\begin{theorem}[Maximal-Component Trichotomy]\label{thm:trichotomy}
+For every $n = 2^a \prod_{i=1}^r p_i^{e_i} \in \mathcal{U}$, let $q_{\max} = \max(\{2^a\} \cup \{p_i^{e_i}\})$. Then exactly one holds: (i) $q_{\max} = 2^a$; (ii) $q_{\max} = p^e$ ($p$ odd prime, $e \ge 2$); or (iii) $q_{\max} = 2^a + 1 = F_m = 2^{2^m} + 1$ is a Fermat prime.
+\end{theorem}
+\begin{proof}
+If $q_{\max} = p$ is an odd prime with $p \parallel n$, then $p \mid (q_j + 1)$ for some $q_j < p$, forcing $q_j + 1 = p$, so $q_j = p - 1$ is even, hence $q_j = 2^a$ and $p = 2^a + 1$ is a Fermat prime.
+\end{proof}
+
+\begin{theorem}[Exact Valuation-Matrix Log-Potential \& Neumann Contraction]\label{thm:spectral}
+Let $p_1 < \dots < p_r$ be the odd primes dividing $n \in \mathcal{U}$, $h_i = \ln q_i = e_i \ln p_i$, $M_{ij} = v_{p_j}(q_i + 1)$, and $P_{ij} = M_{ij} / e_j$. Write $m_{0,i} = v_2(q_i + 1)$ and $\varepsilon_i = \ln(1 + 1/q_i)$. Then:
+\begin{enumerate}
+\item $(I - P)\mathbf{h}_{\mathrm{odd}} = \mathbf{m}_0 \ln 2 - \boldsymbol{\varepsilon}_{\mathrm{odd}}$.
+\item Every column sum satisfies $\sum_{i=1}^r P_{ij} = 1 - v_{p_j}(2^a + 1)/e_j \le 1$, and because every odd component is reachable from $2^a$, $P$ is strictly sub-stochastic on every irreducible block: $\rho(P) < 1$ unconditionally, giving $\mathbf{h}_{\mathrm{odd}} = (I - P)^{-1}(\mathbf{m}_0 \ln 2 - \boldsymbol{\varepsilon}_{\mathrm{odd}}) \le (\ln 2)(I - P)^{-1}\mathbf{m}_0$.
+\item Restricted to $V_1(n) = \{p : p \parallel n\}$, $p_i + 1$ even implies every odd $p_j \mid (p_i + 1)$ satisfies $p_j \le (p_i + 1)/2 < p_i$. Thus $P_{V_1, V_1}$ is strictly lower-triangular (nilpotent, $\operatorname{spec}(P_{V_1, V_1}) = \{0\}$), forcing every directed cycle in the odd valuation graph to pass through $V_{\ge 2}(n)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For each $i$, $\sum_j P_{ij} h_j = \sum_j M_{ij} \ln p_j = \ln(q_i + 1) - m_{0,i}\ln 2 = h_i + \varepsilon_i - m_{0,i}\ln 2$, proving (1). Column sums follow from~\eqref{eq:valbal}; if any irreducible block had $\rho = 1$, it would have zero incoming valuation from $2^a + 1$, contradicting dyadic reachability of all odd primes. Part (3) is immediate from $p_j < p_i$. (On the five known UPNs, $\rho(P) = 0$ on $\{6, 60, 87{,}360\}$ and $\rho(P) = 1/\sqrt{2}$ on $\{90, N_5\}$.)
+\end{proof}
+
+\begin{theorem}[Unconditional Two-Sided Bounds on the Peeling Core $|\mathcal{C}(B)|$]\label{thm:core}
+Let $\mathcal{C}(B)$ be the greatest fixed point of exact bidirectional valuation-capacity peeling on prime powers $\le B$. For all $B \ge 16$,
+\[
+2\lfloor \log_2(B - 1)\rfloor - 2 \;\le\; |\mathcal{C}(B)| \;\le\; \left(\frac{1}{\ln 2} + o(1)\right) B^{1/2}.
+\]
+In particular, $|\mathcal{C}(B)| \to \infty$ unconditionally while remaining $O(B^{1/2}) = o(\pi(B))$.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound:} For $1 \le a \le A := \lfloor \log_2(B-1)\rfloor$, let $S_a$ be the downward closure of $\{2^a\}$ under $q \mapsto \{r \text{ odd prime} : r \mid (q+1)\}$ (exponent $1$). Then $U(B) = \bigcup_{a=1}^A S_a$ is sink- and source-closed; Zsigmondy supplies a distinct primitive odd prime $p_a \mid (2^a+1)$ for each $a \ge 4$, yielding $\ge 2A - 2$ elements with total $2$-adic supply $\ge A + 1$, so $U(B) \subseteq \mathcal{C}(B)$.
+\emph{Upper bound:} Set $y = \sqrt{(B+1)/2}$. For any odd $q \le B$, $(q+1)/2 \le y^2$, so $q + 1$ has at most one prime factor $> y$. Hence on $\mathcal{C}(B) \cap (y, B]$, choosing a parent $q(p) \in \mathcal{C}(B)$ with $p \mid (q(p)+1)$ is injective with $q(p) \ge 2p - 1$, decomposing $\mathcal{C}(B) \cap (y, B]$ into disjoint unbranched chains of length $\le \frac{1}{2}\log_2 B$ rooted at $\le \log_2 B$ seed primes plus $\le (2+o(1))\frac{\sqrt{B}}{\ln B}$ higher odd prime powers $r^e \le B$ ($e \ge 2$). Multiplying cancels $\ln B$ to yield $(\frac{1}{\ln 2} + o(1)) B^{1/2}$, while $|\mathcal{C}(B) \cap [2, y]| \le \pi(y) + O(B^{1/4}) = o(B^{1/2})$.
+\end{proof}
+
+\begin{theorem}[Global Conservation, Decoupling, Squarefree Support, and Goto Bounds]\label{thm:bundle}
+For every $n = 2^a \prod_{i=1}^r p_i^{e_i} \in \mathcal{U}$:
+\begin{enumerate}
+\item \textbf{Decoupling Lemma:} If $\prod_{i=1}^r(1+1/q_i) = N/D$ in lowest terms, then $2^a m \in \mathcal{U} \iff (2D-N)2^a = N$.
+\item \textbf{Mersenne Forcing \& Conservation:} Every Mersenne prime $M_t \ge 7$ dividing $n$ divides neither $2^a+1$ nor $p_j^{2b}+1$, requiring an odd-exponent supplier $p_j^{e_j} \ge 2^{t+1}-3$; globally, $E(n) + S_{\mathcal{M}}(n) + \mathbf{1}_{3\parallel n} \ge \Omega_{\mathrm{odd}}(2^a+1)$ (sharp on $6, 60, 90, 87{,}360$; slack $1$ on $N_5$).
+\item \textbf{Squarefree Odd-Support Bounds:} Via $\prod_{p\text{ odd}}(1+1/p^2) = 12/\pi^2$, any sixth UPN has $|V_1(n)| \ge 3$; $\Delta_2(n) = 0\,(n\ne 90) \implies |V_1(n)| \ge 15$; $3 \nmid n \implies |V_1(n)| \ge 87$ (and $|V_{\ge 2}(n)| \ge 3$); $\gcd(n,15)=1 \implies |V_1(n)| \ge 1{,}490$.
+\item \textbf{5-Case Mod-3 Goto Bounds:} For $n \notin \{6,60,90,87{,}360\}$, $n < 2^{0.437239 \cdot 2^{\omega(n)}}$ ($2^{0.421614 \cdot 2^{\omega(n)}}$ if $q_{\max}=2^a$) and $n < 2^{0.523721 \cdot 2^{v_2(n)}}$, tightening Goto~\cite{Goto2007} ($2^{2^{\omega(n)}}$) by $>2\times$ in the exponent.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Computational Records}
+Table~\ref{tab:records} consolidates all verified computational records. Top-down dyadic shell reachability ($X_{j+1} = \lfloor(X_j+1)/2\rfloor$, $O(\sqrt{B})$ sieve space) pruned all prime powers up to $10^{16}$ to $3{,}069$ exact survivors ($53$ powers of $2$ and $3{,}016$ odd prime powers), certified by two independent zero-float engines (C++17+GMP in $38.55$\,s and OR-Tools CP-SAT in $67.40$\,s). Combined with Theorem~\ref{thm:trichotomy}, any sixth UPN satisfies either $a \ge 54$, $\exists p^e \parallel n\,(e\ge 2)$ with $p^e > 10^{16}$, or an undiscovered Fermat prime $F_m$ ($m \ge 33$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Consolidated computational records for Erd\H{o}s Problem~\#1052.}
+\label{tab:records}
+\small
+\begin{tabularx}{\linewidth}{l l X l}
+\toprule
+\textbf{Domain / Class} & \textbf{Prior SOTA} & \textbf{Established Record} & \textbf{Verification} \\
+\midrule
+Component box $\max q_i \le B$ & $10^7$ (Jul 2026) & $B = 10^{16}$ ($3{,}069$ survivors; $10^9\times$ gain; $10^{14}, 10^{15}$ multi-way) & Dual-engine (GMP + CP-SAT) \\
+Unitary $2^s$-multiperfect ($s\ge 2$) & — & None in $B \le 10^{16}$; $v_2 \ge 84$ ($4$-perf.), $v_2 \ge 4{,}998$ ($8$-perf.) & Dual-engine + exact knapsack \\
+Lower bound on $\omega(n)$ & $\ge 10$ (Wall 1988) & $\omega(n) \ge 14$ ($20.1\text{M}$ GMP nodes, $0$ unresolved; $\ge 11$ pure-Python) & Audited + positive-controlled \\
+Unbounded fixed $v_2(n) = a$ & $a \le 17$ (v3.0.0) & $19$ exponents $a \in \{1..15,17,19,21,23\}$ over all $\mathbb{N}$ ($a=25, e_3\le 35$) & 3-way convergence + audited \\
+$3 \nmid n$ (zero-trust Farkas) & $n > 10^{440}$ (Frei 1978) & $2\mid a$, $a \ge 5{,}692$, $\omega_{\mathrm{odd}} \ge 3{,}744$, $n > 10^{25{,}385}$, $|V_{\ge 2}| \ge 3$ & Re-executed ($0.71$\,s, 0 float) \\
+$\gcd(n,15) = 1$ (Farkas) & — & $2\mid a$, $a \ge 72{,}098$, $\omega_{\mathrm{odd}} \ge 66{,}961$, $n > 10^{415{,}145}$, $|V_1| \ge 1{,}490$ & Re-executed ($0.48$\,s, 0 float) \\
+$\Delta_2(n) = 0, n \ne 90$ (Farkas) & — & $a \ge 860$, $\omega_{\mathrm{odd}} \ge 861$, $n > 10^{5{,}372}$ ($a \ge 1{,}055$ HiGHS MILP) & Re-executed ($0.37$\,s, 0 float) \\
+Lean 4 formalization & Evenness (\texttt{sorry}) & $112$ modular + $47$ compiled declarations ($0$ \texttt{sorry}/\texttt{axiom}) & Static audit + build logs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Five Proved Impossibility Barriers and Formal Refutations}
+We formally isolated five distinct barriers explaining why global finiteness of unitary perfect numbers remains open:
+\begin{enumerate}
+\item \textbf{Dirichlet Valuation-Evasion Obstruction:} For any finite odd prime set $S$, Dirichlet primes $p \equiv 1 \pmod{8\prod_{s\in S} s}$ evade all $s$-adic constraints with $v_2(p+1) = 1$ and $\sum 1/p = \infty$; hence no finite-$S$ LP/MILP can bound $\omega(n)$ globally.
+\item \textbf{Multi-Sink Shared-Supplier Construction:} Arbitrarily many Mersenne sinks can share a single exponent-$1$ supplier with $\Delta_2 = 0$, blocking injective-supplier counting.
+\item \textbf{Global $abc$ Odd-Part Cancellation:} Applying the $abc$ conjecture to $(2^a+1)\sigma^*(m) - 2^{a+1}m = 0$ cancels $m$ identically, collapsing the primitive triple to $(2^a+1)+(2^a-1)=2^{a+1}$; likewise, Decoupling-$abc$ collapses to $1+2^a=2^a+1$, while local product-$abc$ is automatically satisfied by nearly squarefree UPNs ($\operatorname{rad}(n) \approx n$). Thus even the $abc$ conjecture alone does not immediately imply $|\mathcal{U}| < \infty$.
+\item \textbf{$S$-Unit Solution-Count Barrier:} Evertse--Schlickewei--Schmidt bounds on $q_i + 1 \in \Gamma_S$ give $\exp(O(k))$ solutions, far exceeding the $k$ simultaneous equations in~\eqref{eq:master}.
+\item \textbf{Zsigmondy $e = 1$ Shifted-Smoothness Barrier:} Although $\rho(P) < 1$ and $P_{V_1,V_1}$ is nilpotent (Theorem~\ref{thm:spectral}), Zsigmondy's theorem does not apply to exponent-$1$ components $p \parallel n$ with $P^+(p+1) < p$, permitting arbitrarily long nilpotent chains in $V_1(n)$ unless deep shifted-smooth analytic bounds intervene.
+\end{enumerate}
+\textbf{Refutations Recorded:} We independently refuted \texttt{arXiv:2605.20475v2}~\cite{Maciejewski2026} Prop.~1 ($p \equiv 1 \pmod q \implies p^e+1 \equiv 2 \not\equiv 0 \pmod q$), Filter~O ($v_2(3^2+1)=1<2=v_2(3+1)$), omitted $v_q(2^a+1)$ seed term, and $H_{\mathrm{even}}$ (confirmed by the author's v3.0.0 retraction).
+
+\begin{thebibliography}{9}
+\bibitem{SubbaraoWarren1966} M.~V.~Subbarao and L.~J.~Warren, \emph{Unitary perfect numbers}, Canad. Math. Bull. \textbf{9} (1966), 147--153.
+\bibitem{Wall1975} C.~R.~Wall, \emph{The fifth unitary perfect number}, Canad. Math. Bull. \textbf{18} (1975), 115--122.
+\bibitem{Frei1978} H.~A.~Frei, \emph{\"{U}ber unit\"{a}r perfekte Zahlen}, Ph.D. thesis, ETH Z\"{u}rich, 1978.
+\bibitem{ErdosGraham1980} P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, L'Enseignement Math\'{e}matique, 1980.
+\bibitem{Wall1988} C.~R.~Wall, \emph{New unitary perfect numbers have at least nine odd components}, Fibonacci Quart. \textbf{26} (1988), 312--317.
+\bibitem{Graham1989} S.~W.~Graham, \emph{Unitary perfect numbers with squarefree odd part}, Fibonacci Quart. \textbf{27} (1989), 317--322.
+\bibitem{Guy2004} R.~K.~Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004.
+\bibitem{Goto2007} T.~Goto, \emph{Upper bounds for unitary perfect numbers and unitary harmonic numbers}, Rocky Mountain J. Math. \textbf{37} (2007), 1557--1576.
+\bibitem{Maciejewski2026} T.~Maciejewski, \emph{On Unitary Perfect Numbers}, \texttt{arXiv:2605.20475}, 2026 (v2 Prop.~1 refuted; revised in v3.0.0).
+\end{thebibliography}
+
+\end{document}

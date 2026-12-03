@@ -1,0 +1,34 @@
+=== SECTION A: Adversarial Refutations & Impossibility Barriers ===
+  n1=6 | omega=2 | exact=1 | upward_M_edges=0 | Prop1_violations=0
+  n2=60 | omega=3 | exact=1 | upward_M_edges=0 | Prop1_violations=1
+  n3=90 | omega=3 | exact=1 | upward_M_edges=1 | Prop1_violations=2
+  n4=87360 | omega=5 | exact=1 | upward_M_edges=0 | Prop1_violations=2
+  n5=146361946186458562560000 | omega=12 | exact=1 | upward_M_edges=1 | Prop1_violations=10
+  Non-squarefree 2^a+1 (a<=64): count=15 first={3,9,10,15,21,27,30,33,39,45}
+  Dirichlet evasion witness for S={3,5,7,11,13} (mod 120120): p=120121 (p+1 mod 4=2, gcd(p+1, 15015)=1)
+  Zsigmondy e=1 (P^+(p+1) < p) witnesses: (7: P^+=2) (31: P^+=2) (79: P^+=5) (127: P^+=2) (257: P^+=43) (8191: P^+=2)
+
+=== SECTION B: Exact mpq_class gcd(n,15)=1 Prime Product Threshold ===
+  Unrestricted primes p>=7 -> >=2: r=18, p_max=73, prod=2.01433
+  Unrestricted primes p>=11 -> >=2: r=31, p_max=149, prod=2.00587
+  gcd(n,15)=1 squarefree (3,5 !| p+1): r=5953, p_max=175141, prod=2 (exact>=2: 1, prev<2: 1)
+  gcd(n,15)=1 arbitrary prime powers (3,5 !| p^e+1): r=3995, c_max=111667, prod=2.00001 (exact>=2: 1, prev<2: 1)
+
+=== SECTION C: Empirical |C(B)| Box Growth from data/seg_*.txt ===
+  B=1e7: P2=23, ODD=262, total=285
+  B=1e8: P2=26, ODD=344, total=370
+  B=1e9: P2=29, ODD=482, total=511
+  B=1e14: P2=46, ODD=1987, total=2033
+  B=1e15: P2=49, ODD=2518, total=2567
+  B=1e16: P2=53, ODD=3016, total=3069
+
+=== SECTION D: Aurifeuillean (a=4k+2) & v_3(2^a+1) Exact Check (1<=a<=1052) ===
+  LTE v_3(2^a+1) exact matches: 1052/1052
+  Aurifeuillean coprime splits (a=4k+2, 6<=a<=1052): 262/262
+
+=== SECTION E: V_1-Arborescence & Directed Dependency Graph on n1..n5 ===
+  n1=6 edges (p^e -> q | p^e+1):
+  n2=60 edges (p^e -> q | p^e+1): 5^1->3(dn)
+  n3=90 edges (p^e -> q | p^e+1): 3^2->5(UP) 5^1->3(dn)
+  n4=87360 edges (p^e -> q | p^e+1): 5^1->3(dn) 13^1->7(dn)
+  n5=146361946186458562560000 edges (p^e -> q | p^e+1): 5^4->313(UP) 11^1->3(dn) 13^1->7(dn) 19^1->5(dn) 37^1->19(dn) 79^1->5(dn) 109^1->5(dn) 109^1->11(dn) 157^1->79(dn) 313^1->157(dn)

@@ -1,0 +1,176 @@
+{
+  "project": "OMEGA-1052",
+  "author": "Nawaf",
+  "mode": "upn",
+  "box_bound": 10000000000000,
+  "survivor_file": "work/frontier_1e14/surv_1e13.txt",
+  "survivor_pool_count": 1589,
+  "survivor_pool_sha256": "ac742001a863f3fd2f41ccc47070597bf5f0fcb630d490aed6a1db662379a32b",
+  "factorization_seconds": 0.0296,
+  "cpsat_solve_seconds": 41.4466,
+  "total_seconds": 41.5124,
+  "certification_status": "INFEASIBLE_AFTER_ENUMERATION (COMPLETE_OPTIMAL)",
+  "matches_exact_five_known_upns": true,
+  "solutions": [
+    {
+      "n": "6",
+      "s": 1,
+      "omega": 2,
+      "components": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "n": "60",
+      "s": 1,
+      "omega": 3,
+      "components": [
+        [
+          2,
+          2,
+          4
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          5,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "n": "90",
+      "s": 1,
+      "omega": 3,
+      "components": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          3,
+          2,
+          9
+        ],
+        [
+          5,
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "n": "87360",
+      "s": 1,
+      "omega": 5,
+      "components": [
+        [
+          2,
+          6,
+          64
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          5,
+          1,
+          5
+        ],
+        [
+          7,
+          1,
+          7
+        ],
+        [
+          13,
+          1,
+          13
+        ]
+      ]
+    },
+    {
+      "n": "146361946186458562560000",
+      "s": 1,
+      "omega": 12,
+      "components": [
+        [
+          2,
+          18,
+          262144
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          5,
+          4,
+          625
+        ],
+        [
+          7,
+          1,
+          7
+        ],
+        [
+          11,
+          1,
+          11
+        ],
+        [
+          13,
+          1,
+          13
+        ],
+        [
+          19,
+          1,
+          19
+        ],
+        [
+          37,
+          1,
+          37
+        ],
+        [
+          79,
+          1,
+          79
+        ],
+        [
+          109,
+          1,
+          109
+        ],
+        [
+          157,
+          1,
+          157
+        ],
+        [
+          313,
+          1,
+          313
+        ]
+      ]
+    }
+  ]
+}

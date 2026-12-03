@@ -1,0 +1,21 @@
+{
+  "engine": "omega1052_fixed_r_solver (C++17 + GMP exact rational + zero floating point)",
+  "max_r": 11,
+  "max_omega_certified": 12,
+  "implied_6th_upn_omega_lower_bound": 13,
+  "total_open_branches": 0,
+  "total_nodes": 11268207,
+  "levels": [
+    {"r": 1, "omega": 2, "solutions": 1, "open_branches": 0, "nodes": 1, "action_A": 0, "action_B": 0, "parallel_tasks": 0, "found_upns": [{"v2": 1, "odd_components": [3]}]},
+    {"r": 2, "omega": 3, "solutions": 2, "open_branches": 0, "nodes": 3, "action_A": 0, "action_B": 1, "parallel_tasks": 0, "found_upns": [{"v2": 1, "odd_components": [5, 9]}, {"v2": 2, "odd_components": [3, 5]}]},
+    {"r": 3, "omega": 4, "solutions": 0, "open_branches": 0, "nodes": 2, "action_A": 0, "action_B": 2, "parallel_tasks": 0, "found_upns": []},
+    {"r": 4, "omega": 5, "solutions": 1, "open_branches": 0, "nodes": 4, "action_A": 0, "action_B": 3, "parallel_tasks": 0, "found_upns": [{"v2": 6, "odd_components": [3, 5, 7, 13]}]},
+    {"r": 5, "omega": 6, "solutions": 0, "open_branches": 0, "nodes": 7, "action_A": 0, "action_B": 5, "parallel_tasks": 0, "found_upns": []},
+    {"r": 6, "omega": 7, "solutions": 0, "open_branches": 0, "nodes": 24, "action_A": 1, "action_B": 10, "parallel_tasks": 0, "found_upns": []},
+    {"r": 7, "omega": 8, "solutions": 0, "open_branches": 0, "nodes": 102, "action_A": 7, "action_B": 25, "parallel_tasks": 0, "found_upns": []},
+    {"r": 8, "omega": 9, "solutions": 0, "open_branches": 0, "nodes": 536, "action_A": 33, "action_B": 103, "parallel_tasks": 0, "found_upns": []},
+    {"r": 9, "omega": 10, "solutions": 0, "open_branches": 0, "nodes": 7030, "action_A": 274, "action_B": 458, "parallel_tasks": 19, "found_upns": []},
+    {"r": 10, "omega": 11, "solutions": 0, "open_branches": 0, "nodes": 333258, "action_A": 4365, "action_B": 4827, "parallel_tasks": 30, "found_upns": []},
+    {"r": 11, "omega": 12, "solutions": 1, "open_branches": 0, "nodes": 10927240, "action_A": 164231, "action_B": 151031, "parallel_tasks": 40, "found_upns": [{"v2": 18, "odd_components": [3, 7, 11, 13, 19, 37, 79, 109, 157, 313, 625]}]}
+  ]
+}

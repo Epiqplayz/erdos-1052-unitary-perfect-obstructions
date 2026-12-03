@@ -1,0 +1,10 @@
+omega=10 (r=9, a>=54) | 0.0739077s | nodes=2164 | hit_lim=0 | leaf_unres=0 | sols=0
+omega=11 (r=10, a>=54) | 0.492646s | nodes=23423 | hit_lim=0 | leaf_unres=0 | sols=0
+  [om=12 parallel tasks=169 root_nodes=473]
+omega=12 (r=11, a>=54) | 4.48445s | nodes=427512 | hit_lim=0 | leaf_unres=0 | sols=0
+  [om=13 parallel tasks=2848 root_nodes=4519]
+omega=13 (r=12, a>=54) | 187.475s | nodes=17272192 | hit_lim=0 | leaf_unres=0 | sols=0
+Case(ii) omega=10 (a=16..53, c_max>1e16) | 0.0388352s | nodes=3236 | hit_lim=0 | leaf_unres=0 | max_a=16(614) | sols=0
+Case(ii) omega=11 (a=16..53, c_max>1e16) | 0.109853s | nodes=11444 | hit_lim=0 | leaf_unres=0 | max_a=16(3405) | sols=0
+Case(ii) omega=12 (a=16..53, c_max>1e16) | 0.987588s | nodes=96459 | hit_lim=0 | leaf_unres=0 | max_a=16(41607) | sols=0
+Case(ii) omega=13 (a=16..53, c_max>1e16) | 27.233s | nodes=2807661 | hit_lim=0 | leaf_unres=0 | max_a=20(1279109) | sols=0

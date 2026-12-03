@@ -1,0 +1,4 @@
+[/home/user/data/seg_1e16.txt] positive_control -> found 5 exact UPNs: [6, 60, 90, 87360, 146361946186458562560000] (62.8176s)
+[/home/user/data/seg_1e16.txt] exclude_known=True -> INFEASIBLE (67.4038s), P2=53, ODD=3016
+[/home/user/data/seg_1e16.txt] 2^s-multiperfect (s>=2; max_s_ub=3.561 < 29) -> INFEASIBLE (0.5499s)
+BOX_CPSAT_1E16_CERTIFIED

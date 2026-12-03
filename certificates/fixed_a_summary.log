@@ -1,0 +1,20 @@
+a=1 | 0.000109738s | nodes=3 | hit_lim=0 | leaf_unres=0 | sols=2 [a=1 [3^1]] [a=1 [3^2*5^1]]
+a=2 | 2.3746e-05s | nodes=4 | hit_lim=0 | leaf_unres=0 | sols=1 [a=2 [3^1*5^1]]
+a=3 | 2.5211e-05s | nodes=4 | hit_lim=0 | leaf_unres=0 | sols=0
+a=4 | 0.000266887s | nodes=6 | hit_lim=0 | leaf_unres=0 | sols=0
+a=5 | 5.0115e-05s | nodes=7 | hit_lim=0 | leaf_unres=0 | sols=0
+a=6 | 0.000219958s | nodes=11 | hit_lim=0 | leaf_unres=0 | sols=1 [a=6 [3^1*5^1*13^1*7^1]]
+a=7 | 6.0163e-05s | nodes=9 | hit_lim=0 | leaf_unres=0 | sols=0
+a=8 | 0.000297151s | nodes=21 | hit_lim=0 | leaf_unres=0 | sols=0
+a=9 | 6.254e-05s | nodes=9 | hit_lim=0 | leaf_unres=0 | sols=0
+a=10 | 8.0627e-05s | nodes=12 | hit_lim=0 | leaf_unres=0 | sols=0
+a=11 | 9.144e-05s | nodes=13 | hit_lim=0 | leaf_unres=0 | sols=0
+a=12 | 0.0122284s | nodes=385 | hit_lim=0 | leaf_unres=0 | sols=0
+a=13 | 0.00014199s | nodes=15 | hit_lim=0 | leaf_unres=0 | sols=0
+a=14 | 0.0282879s | nodes=561 | hit_lim=0 | leaf_unres=0 | sols=0
+a=15 | 0.000136588s | nodes=16 | hit_lim=0 | leaf_unres=0 | sols=0
+a=17 | 0.00306357s | nodes=151 | hit_lim=0 | leaf_unres=0 | sols=0
+a=19 | 0.0192397s | nodes=948 | hit_lim=0 | leaf_unres=0 | sols=0
+a=21 | 0.130079s | nodes=4336 | hit_lim=0 | leaf_unres=0 | sols=0
+a=23 | 19.9484s | nodes=231469 | hit_lim=0 | leaf_unres=0 | sols=0
+a=25 | 6.1715s | nodes=112264 | hit_lim=0 | leaf_unres=0 | sols=0

@@ -1,0 +1,42 @@
+⚠ [2623/2625] Built Erdos1052 (16s)
+warning: Erdos1052.lean: imports `Mathlib.NumberTheory.Divisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Nat.Factorization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Nat.Factorization.Induction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Nat.Factorization.PrimePow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Rat.Init` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Tactic.NormNum.Prime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Erdos1052.lean:956:0: 'Erdos1052.even_of_isUnitaryPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:957:0: 'Erdos1052.seven_not_dvd_two_pow_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:958:0: 'Erdos1052.three_not_dvd_two_pow_add_one_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:959:0: 'Erdos1052.seven_component_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:960:0: 'Erdos1052.aurifeuillean_two_pow_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:961:0: 'Erdos1052.two_adic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:962:0: 'Erdos1052.no_odd_mersenne_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:963:0: 'Erdos1052.isUnitaryPerfect_K_eq_one_iff_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:964:0: 'Erdos1052.graham_partial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:965:0: 'Erdos1052.upn_5th' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:966:0: 'Erdos1052.v2_odd_prime_even_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:967:0: 'Erdos1052.three_not_dvd_implies_even_two_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:968:0: 'Erdos1052.three_not_dvd_prime_pow_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:969:0: 'Erdos1052.mersenne_component_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos1052.lean:970:0: 'Erdos1052.two_adic_excess_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2624/2625] Ran Erdos1052:irArts
+warning: Erdos1052.lean: imports `Mathlib.NumberTheory.Divisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Nat.Factorization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Nat.Factorization.Induction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Nat.Factorization.PrimePow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Data.Rat.Init` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Algebra.BigOperators.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Tactic.NormNum.Prime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos1052.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2625 jobs).

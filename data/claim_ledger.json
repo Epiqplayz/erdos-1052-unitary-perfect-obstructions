@@ -1,0 +1,523 @@
+{
+  "project": "PROJECT OMEGA-1052",
+  "target_problem": "Erd\u0151s Problem #1052 (Finiteness of Unitary Perfect Numbers)",
+  "researcher": "Nawaf Mujtaba",
+  "date": "2026-12-01",
+  "global_status": "UNRESOLVED",
+  "source_archive": {
+    "filename": "Important_Research.zip",
+    "sha256": "5a59a662ec0eeaf147a20cb90c33b108241787f048d27a78961c7980ad5f17e5",
+    "top_level_submissions": 14,
+    "nested_zips": 7,
+    "standalone_txt_reports": 7,
+    "total_cataloged_files": 215
+  },
+  "claims": [
+    {
+      "id": "OMEGA-001",
+      "title": "Global Finiteness of Unitary Perfect Numbers (Erd\u0151s #1052)",
+      "status": "UNRESOLVED",
+      "sources": [
+        "All"
+      ],
+      "notes": "Equivalent to uniform upper bound on omega(n) or v_2(n)."
+    },
+    {
+      "id": "OMEGA-002",
+      "title": "Exact Verification of Five Known UPNs (6, 60, 90, 87360, N_5)",
+      "status": "PROVED",
+      "sources": [
+        "All"
+      ],
+      "notes": "Independently verified in Python, C++, and Lean 4."
+    },
+    {
+      "id": "OMEGA-003",
+      "title": "Generalized No-Odd Theorem (sigma*(n) != 2^s n for all odd n>1, s>=0)",
+      "status": "PROVED",
+      "sources": [
+        "A03",
+        "All"
+      ],
+      "notes": "Strong induction; Lean 4 formalized."
+    },
+    {
+      "id": "OMEGA-004",
+      "title": "Subbarao-Warren Fixed-k and Fixed-a Finiteness",
+      "status": "KNOWN",
+      "sources": [
+        "All"
+      ],
+      "notes": "Reconstructed unconditionally across all agents."
+    },
+    {
+      "id": "OMEGA-S01",
+      "title": "Synthesis S1: Maximal-Component Trichotomy (q_max in {2^a, p^e (e>=2), F_m})",
+      "status": "PROVED",
+      "sources": [
+        "Integration",
+        "A03",
+        "A06"
+      ],
+      "notes": "Unconditional 6-line proof; eliminates non-Fermat primes as q_max; with B=10^14, rules out all known Fermat primes."
+    },
+    {
+      "id": "OMEGA-S02",
+      "title": "Synthesis S2: Mersenne-Supplier Odd-Exponent Forcing",
+      "status": "PROVED",
+      "sources": [
+        "Integration",
+        "A02",
+        "A04"
+      ],
+      "notes": "M_t >= 7 divides neither 2^a+1 nor p^{2b}+1; requires odd-exponent supplier >= 2^{t+1}-3."
+    },
+    {
+      "id": "OMEGA-S03",
+      "title": "Synthesis S3: Unified 3 not| n Obstruction (a>=3604, omega_odd>=2157, n>10^11365, |V_{>=2}|>=3)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "Integration",
+        "A06",
+        "A04",
+        "A03"
+      ],
+      "notes": "Zero-trust Farkas verified in 3.60s + Graham Forest verified in 0.56s."
+    },
+    {
+      "id": "OMEGA-S04",
+      "title": "Synthesis S4: Corrected Exact Top-Down Dyadic Shell Reachability",
+      "status": "PROVED",
+      "sources": [
+        "Integration",
+        "A03"
+      ],
+      "notes": "Repairs A03 prose oversight on squares in (B/2, B]; proves C++ algorithm 100% lossless in O(sqrt(B)) sieve space."
+    },
+    {
+      "id": "OMEGA-C01",
+      "title": "NEW Frontier: Exact Component-Box Classification to B = 10^14 (max q_i > 10^14)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "Integration",
+        "A03"
+      ],
+      "notes": "10,000,000x beyond July 2026 (10^7); 2,033 survivors, SHA-256 42ec1b85..., CP-SAT COMPLETE_OPTIMAL in 68.94s."
+    },
+    {
+      "id": "OMEGA-C02",
+      "title": "Exact Component-Box Classification to B = 10^13",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "Integration",
+        "A03"
+      ],
+      "notes": "1,589 survivors, SHA-256 ac742001..., CP-SAT COMPLETE_OPTIMAL in 41.45s."
+    },
+    {
+      "id": "OMEGA-C03",
+      "title": "Independent Reproduction of B = 10^12 Component-Box Classification",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "A03",
+        "Integration"
+      ],
+      "notes": "1,283 survivors, SHA-256 3376f425... matched bit-for-bit; CP-SAT COMPLETE_OPTIMAL in 6.22s."
+    },
+    {
+      "id": "OMEGA-C04",
+      "title": "Zero-Trust Standalone B = 10^9 Proof Tree (6,873 nodes, 511 core)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "A06",
+        "A03",
+        "A04"
+      ],
+      "notes": "Independently verified in 3.63s with zero float and zero solver trust."
+    },
+    {
+      "id": "OMEGA-C05",
+      "title": "Zero 2-Adic Excess (Delta_2 = 0, n != 90) Obstruction (a>=602, omega_odd>=603, n>10^2810)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "A06",
+        "A02"
+      ],
+      "notes": "Independently verified via pure-integer Farkas dual in 3.54s."
+    },
+    {
+      "id": "OMEGA-C06",
+      "title": "HiGHS MILP 3 not| n Tail Bound (r>=2634, n>10^11902)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "A04"
+      ],
+      "notes": "Exact 60-digit Decimal-rounded integer weights; relies on HiGHS MILP optimality (vs A06 zero-trust Farkas)."
+    },
+    {
+      "id": "OMEGA-C07",
+      "title": "Unitary 2^s-Multiperfect Non-Existence (s>=2) in B = 10^9",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "A03"
+      ],
+      "notes": "511 odd-balance survivors; CP-SAT COMPLETE_OPTIMAL."
+    },
+    {
+      "id": "OMEGA-C08",
+      "title": "Pairwise-Coprime Block Classification (1 <= k <= 6) & Greedy Failure at j=5",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "A06"
+      ],
+      "notes": "Verified via karamata_goto_bounds.py: (2,5,11,61,479) beats (2,5,11,59,653)."
+    },
+    {
+      "id": "OMEGA-C09",
+      "title": "Structural Dichotomy for omega(n) in {10, 11}",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "A04"
+      ],
+      "notes": "Forces 3||n, 3|K, 7|n, a>=18 even (and 5|n if omega=10)."
+    },
+    {
+      "id": "OMEGA-T01",
+      "title": "Concave-Smoothing Goto Upper Bound (n < 0.5 * 887425^{2^{k-5}} < 2^{0.617477 * 2^k})",
+      "status": "PROVED",
+      "sources": [
+        "A06"
+      ],
+      "notes": "Improves Goto 2007 (2^{2^k}); sharpens to 2^{0.586247 * 2^k} when q_max = 2^a."
+    },
+    {
+      "id": "OMEGA-T02",
+      "title": "Parity-Sharpened Goto Upper Bound (n < 2*(3^{2^{k-1}} - 3^{2^{k-2}}))",
+      "status": "PROVED",
+      "sources": [
+        "A04"
+      ],
+      "notes": "Uniformly valid for all k >= 2."
+    },
+    {
+      "id": "OMEGA-T03",
+      "title": "Generalized Graham Forest Theorem (3 not| n => |V_{>=2}| >= 3)",
+      "status": "PROVED",
+      "sources": [
+        "A04"
+      ],
+      "notes": "60-digit smooth enumeration + analytic tail bound 1.914879 < 128/65; verified in 0.56s."
+    },
+    {
+      "id": "OMEGA-T04",
+      "title": "Dirichlet Valuation-Evasion Obstruction",
+      "status": "PROVED",
+      "sources": [
+        "A06"
+      ],
+      "notes": "Proves no finite-S LP/MILP can bound omega(n) globally."
+    },
+    {
+      "id": "OMEGA-T05",
+      "title": "Asymptotic Sparsity of Bidirectional Peeling Core (|C(B)| <<_t B/(log B)^{t+1})",
+      "status": "PROVED",
+      "sources": [
+        "A06"
+      ],
+      "notes": "Matches empirical polylogarithmic growth up to B=10^14 (2,033 survivors)."
+    },
+    {
+      "id": "OMEGA-T06",
+      "title": "Exact Odd-Multiplicity & Mersenne-Sink Conservation",
+      "status": "PROVED",
+      "sources": [
+        "A02"
+      ],
+      "notes": "Elementary proof without Mihailescu's theorem; M(n) = O(sqrt(a/log a))."
+    },
+    {
+      "id": "OMEGA-T07",
+      "title": "Even-Exponent Cyclotomic Congruence & 2-Adic Dead End",
+      "status": "PROVED",
+      "sources": [
+        "A02"
+      ],
+      "notes": "2^s || e => q = 1 (mod 2^{s+1}) for all odd q | (p^e+1)."
+    },
+    {
+      "id": "OMEGA-T08",
+      "title": "No-Odd-Mersenne-Seed & Small-K Uniqueness (K in {1, q^c, 15, 21})",
+      "status": "PROVED",
+      "sources": [
+        "A04"
+      ],
+      "notes": "K=1 formalized in Lean 4 without Catalan's conjecture."
+    },
+    {
+      "id": "OMEGA-T09",
+      "title": "Universal Egyptian Harmonic Pinch (2/3 <= sum 1/q_i <= 5/6)",
+      "status": "PROVED",
+      "sources": [
+        "A03"
+      ],
+      "notes": "Formalized in Lean 4 (egyptian_telescoping_identity)."
+    },
+    {
+      "id": "OMEGA-T10",
+      "title": "No-2-Cycle on Squarefree Odd Prime Components",
+      "status": "PROVED",
+      "sources": [
+        "A13"
+      ],
+      "notes": "Elementary size contradiction p_i+1 < p_j."
+    },
+    {
+      "id": "OMEGA-E01",
+      "title": "Polylogarithmic Scaling Law |C(B)| ~ C*(log B)^2.6 across B = 10^2 .. 10^14",
+      "status": "EXPERIMENTAL",
+      "sources": [
+        "A06",
+        "Integration"
+      ],
+      "notes": "Observed across 12 orders of magnitude (18 -> 2,033); unproven asymptotically."
+    },
+    {
+      "id": "OMEGA-R01",
+      "title": "arXiv:2605.20475v2 Prop 1 (3-Higgs Modular Bridge), Filter O, Odd-Balance Omission",
+      "status": "REFUTED",
+      "sources": [
+        "All"
+      ],
+      "notes": "Exact counterexamples verified; retracted by author in v3.0.0."
+    },
+    {
+      "id": "OMEGA-R02",
+      "title": "A05 Theorem B Claim That 2^a + 1 Must Be Squarefree & Corollary A2 (87360)",
+      "status": "REFUTED",
+      "sources": [
+        "Integration"
+      ],
+      "notes": "Conflated v_r(n)=e_r with indicator [r|n] in {0,1}; 87360 has m=4 != a+1=7."
+    },
+    {
+      "id": "OMEGA-R03",
+      "title": "A11 Text-Only Claim of 4.2-Second B=10^7 Verification",
+      "status": "REFUTED",
+      "sources": [
+        "Integration"
+      ],
+      "notes": "Unsubstantiated text-only claim with no code, logs, certificates, or valid k-bound."
+    },
+    {
+      "id": "OMEGA-R2-01",
+      "title": "Unconditional omega(n) >= 11 (Zero-Float Pure-Python Proof)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R2-04",
+        "Integration"
+      ],
+      "notes": "Re-executed in VM in 1.64s (1,689 partials, 0 unresolved)."
+    },
+    {
+      "id": "OMEGA-R2-02",
+      "title": "Unconditional omega(n) >= 12 (R2-05) & omega(n) >= 13 (R2-07) over all N",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R2-05",
+        "R2-07"
+      ],
+      "notes": "Source-audited (explicit open_branches++ accounting, 0 silent truncations) + certificate hash verified (11,268,207 nodes, 0 open branches, recovers all 5 UPNs including N_5 at omega=12)."
+    },
+    {
+      "id": "OMEGA-R2-03",
+      "title": "Unbounded Fixed-v_2(n) Classification for 19 Exponents a in {1..15,17,19,21,23}",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R2-04",
+        "R2-05",
+        "R2-07"
+      ],
+      "notes": "3-way independent convergence over all N (zero box bound)."
+    },
+    {
+      "id": "OMEGA-R2-04",
+      "title": "Zero-Trust Farkas Record: 3 not| n => a >= 5692, omega_odd >= 3744, n > 10^25385",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R2-07",
+        "Integration"
+      ],
+      "notes": "Re-executed in VM in 0.71s (0 float, 0 solver trust)."
+    },
+    {
+      "id": "OMEGA-R2-05",
+      "title": "Zero-Trust Farkas Record: gcd(n,15)=1 => a >= 72098, omega_odd >= 66961, n > 10^415145",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R2-07",
+        "Integration"
+      ],
+      "notes": "Re-executed in VM in 0.48s (0 float, 0 solver trust)."
+    },
+    {
+      "id": "OMEGA-R2-06",
+      "title": "Zero-Trust Farkas Record: Delta_2(n)=0 (n!=90) => a >= 860, omega_odd >= 861, n > 10^5372",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R2-07",
+        "Integration"
+      ],
+      "notes": "Re-executed in VM in 0.37s (0 float, 0 solver trust)."
+    },
+    {
+      "id": "OMEGA-R2-07",
+      "title": "5-Case Mod-3 Concave-Smoothing Goto Bound: n < 2^{0.437239 * 2^omega(n)} and 2^{0.523721 * 2^{v_2(n)}}",
+      "status": "PROVED",
+      "sources": [
+        "R2-07",
+        "Integration"
+      ],
+      "notes": "Exact Fraction verification re-executed in VM."
+    },
+    {
+      "id": "OMEGA-R2-08",
+      "title": "Global Excess-vs-Mersenne-Supplier Inequality: E(n) + S_M(n) + 1_{3||n} >= Omega_odd(2^a+1)",
+      "status": "PROVED",
+      "sources": [
+        "R2-08"
+      ],
+      "notes": "Unconditional all-prime inequality; sharp (slack 0 on 6,60,90,87360; slack 1 on N_5); Lean 4 verified."
+    },
+    {
+      "id": "OMEGA-R2-09",
+      "title": "Decoupling Lemma: (2D - N) * 2^a = N",
+      "status": "PROVED",
+      "sources": [
+        "R2-06"
+      ],
+      "notes": "Unique a determined by odd part; Lean 4 compiled."
+    },
+    {
+      "id": "OMEGA-R2-10",
+      "title": "Multi-Sink Shared-Supplier Construction (Blocks Naive Injective Counting)",
+      "status": "PROVED",
+      "sources": [
+        "R2-03"
+      ],
+      "notes": "Explicit + Dirichlet construction showing arbitrarily many Mersenne sinks can share one exponent-1 supplier."
+    },
+    {
+      "id": "OMEGA-R2-11",
+      "title": "Unitary 2^s-Multiperfect Non-Existence (s>=2) in B=10^14 + v_2 >= 84 (4-perf.) / >= 4998 (8-perf.)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R2-04",
+        "R2-05",
+        "R2-07"
+      ],
+      "notes": "R2-07 landscape certificate re-verified in exact rationals."
+    },
+    {
+      "id": "OMEGA-S05",
+      "title": "Synthesis S5: Universal Squarefree Odd-Support Bounds (|V_1| >= 3, 15, 87, 1490)",
+      "status": "PROVED",
+      "sources": [
+        "Integration",
+        "R2-06"
+      ],
+      "notes": "Pure Euler product prod(1+1/p^2) = 12/pi^2 exclusion across 4 regimes; 60-digit exact Decimal verified."
+    },
+    {
+      "id": "OMEGA-R3-01",
+      "title": "Dual-Engine Exact Component-Box Closure to B = 10^16 (3,069 survivors, 10^9x SOTA)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R3-04",
+        "R3-07"
+      ],
+      "notes": "C++17+GMP (38.55s) + CP-SAT (67.40s); also excludes unitary 2^s-multiperfect (s>=2) in B<=10^16; 2-way consensus on B=10^15 (2,567 survivors)."
+    },
+    {
+      "id": "OMEGA-R3-02",
+      "title": "Unconditional omega(n) >= 14 (+4 Over Wall 1988)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R3-04",
+        "R3-07"
+      ],
+      "notes": "verify_omega13_unbounded.cpp audited (explicit hit_limit/leaf_unres=0 across 20.1M nodes); corroborated by R3-07 omega<=13 (a<=62) & omega<=14 (a in {16..26} even)."
+    },
+    {
+      "id": "OMEGA-R3-03",
+      "title": "Exact Valuation-Matrix Log-Potential & Neumann Contraction ((I-P)h = m_0 ln 2 - eps, rho(P) < 1)",
+      "status": "PROVED",
+      "sources": [
+        "R3-02",
+        "R3-07",
+        "R3-03",
+        "Integration"
+      ],
+      "notes": "P_{V1,V1} strictly lower-triangular (nilpotent); every odd cycle passes through V_{>=2}; rho(P)=0 on {6,60,87360}, 1/sqrt(2) on {90,N5}."
+    },
+    {
+      "id": "OMEGA-R3-04",
+      "title": "Unconditional Two-Sided Peeling Core Theorem: 2*floor(log2(B-1))-2 <= |C(B)| <= (1/ln 2 + o(1))*B^{1/2}",
+      "status": "PROVED",
+      "sources": [
+        "R3-02",
+        "Integration"
+      ],
+      "notes": "Proves |C(B)| -> infinity and O(B^{1/2}) upper bound via unbranched above-sqrt((B+1)/2) parent forest."
+    },
+    {
+      "id": "OMEGA-R3-05",
+      "title": "Global abc Odd-Part Cancellation & S-Unit Barrier Proof",
+      "status": "PROVED",
+      "sources": [
+        "R3-07",
+        "R3-02",
+        "R3-08"
+      ],
+      "notes": "Global abc cancels m identically to (2^a+1)+(2^a-1)=2^{a+1}; Decoupling-abc collapses to 1+2^a=2^a+1; S-unit count exp(O(k)) >> k."
+    },
+    {
+      "id": "OMEGA-R3-06",
+      "title": "Smooth-Seed Beyond-10^14 Adversarial CP-SAT Exclusions (19 seeds a in [48, 120] up to 2^120)",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "sources": [
+        "R3-02",
+        "R3-07"
+      ],
+      "notes": "All 19 UPN targets and 7 unitary 4-perfect targets INFEASIBLE in self-closed smooth pools."
+    },
+    {
+      "id": "OMEGA-R3-07",
+      "title": "Round 3 Lean 4 Corpus (325 theorems/lemmas, 0 sorry/admit/custom axiom, 4 build logs)",
+      "status": "PROVED",
+      "sources": [
+        "R3-04",
+        "R3-05",
+        "R3-06",
+        "R3-07",
+        "R3-08"
+      ],
+      "notes": "Statically audited across all 27 Lean files in Round 3."
+    }
+  ],
+  "round2_archive": {
+    "filename": "Research.zip",
+    "sha256": "39772a1b82d2a2cc72b0ead9e1baf5018fb4b59bfa0f0b32f4eaf67d4a1fa06b",
+    "top_level_submissions": 10,
+    "nested_zips": 8,
+    "standalone_txt_reports": 2,
+    "total_cataloged_files": 301
+  },
+  "round3_archive": {
+    "filename": "Round3_Research.zip",
+    "sha256": "d99d4f58377260b776572e2d4342e056ddcc49871d2b0b6a0cdf250d0f9d89fb",
+    "top_level_submissions": 10,
+    "nested_zips": 8,
+    "standalone_txt_reports": 2,
+    "total_cataloged_files": 481
+  }
+}

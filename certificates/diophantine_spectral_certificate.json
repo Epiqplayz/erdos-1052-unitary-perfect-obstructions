@@ -1,0 +1,180 @@
+{
+  "suite": "round3_diophantine_spectral_trichotomy",
+  "direction_1_diophantine_abc": {
+    "global_abc_cancellation_verified_all_5_upns": true,
+    "global_primitive_reduction": "(2^a + 1) + (2^a - 1) = 2^(a+1) (odd part m cancels identically)",
+    "c1e15_odd_high_powers_e_ge_3": 625,
+    "c1e15_max_local_abc_quality": 1.255514,
+    "c1e15_extremal_abc_component": {
+      "p": 23,
+      "e": 3,
+      "q": 12167,
+      "rad_abc": 1794,
+      "abc_quality": 1.255514
+    },
+    "upn_primitive_triples": [
+      {
+        "upn": "N1",
+        "v2": 1,
+        "primitive_abc_triple_from_odd_part": [
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "upn": "N2",
+        "v2": 2,
+        "primitive_abc_triple_from_odd_part": [
+          5,
+          3,
+          8
+        ]
+      },
+      {
+        "upn": "N3",
+        "v2": 1,
+        "primitive_abc_triple_from_odd_part": [
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "upn": "N4",
+        "v2": 6,
+        "primitive_abc_triple_from_odd_part": [
+          65,
+          63,
+          128
+        ]
+      },
+      {
+        "upn": "N5",
+        "v2": 18,
+        "primitive_abc_triple_from_odd_part": [
+          262145,
+          262143,
+          524288
+        ]
+      }
+    ]
+  },
+  "direction_2_spectral_neumann": {
+    "universal_neumann_identity_verified": true,
+    "strict_contraction_rho_W_lt_1_all_5_upns": true,
+    "cyclic_odd_graph_witness": "N3 = 90 has 2-cycle 9 <-> 5 with W = [[0, 1/2], [1, 0]] and rho(W) = 1/sqrt(2) = 0.7071067812 < 1",
+    "records": [
+      {
+        "upn": "N1",
+        "v2": 1,
+        "r_odd": 1,
+        "charpoly_W_odd": "lam",
+        "odd_supply_is_dag": true,
+        "rho_W_odd": 0.0,
+        "rho_W_tilde_full": 1.4142135624,
+        "perron_upper_bound_1_plus_1_over_a": 2.0
+      },
+      {
+        "upn": "N2",
+        "v2": 2,
+        "r_odd": 2,
+        "charpoly_W_odd": "lam**2",
+        "odd_supply_is_dag": true,
+        "rho_W_odd": 0.0,
+        "rho_W_tilde_full": 1.1653730431,
+        "perron_upper_bound_1_plus_1_over_a": 1.5
+      },
+      {
+        "upn": "N3",
+        "v2": 1,
+        "r_odd": 2,
+        "charpoly_W_odd": "lam**2 - 1/2",
+        "odd_supply_is_dag": false,
+        "rho_W_odd": 0.7071067812,
+        "rho_W_tilde_full": 1.191487884,
+        "perron_upper_bound_1_plus_1_over_a": 2.0
+      },
+      {
+        "upn": "N4",
+        "v2": 6,
+        "r_odd": 4,
+        "charpoly_W_odd": "lam**4",
+        "odd_supply_is_dag": true,
+        "rho_W_odd": 0.0,
+        "rho_W_tilde_full": 1.058565953,
+        "perron_upper_bound_1_plus_1_over_a": 1.1666666667
+      },
+      {
+        "upn": "N5",
+        "v2": 18,
+        "r_odd": 11,
+        "charpoly_W_odd": "lam**11 - lam**7/4",
+        "odd_supply_is_dag": false,
+        "rho_W_odd": 0.7071067812,
+        "rho_W_tilde_full": 1.01299696,
+        "perron_upper_bound_1_plus_1_over_a": 1.0555555556
+      }
+    ]
+  },
+  "direction_3_maximal_component_trichotomy": {
+    "regime_I_dyadic_dominant": {
+      "condition": "q_max(n) = 2^a > 10^15",
+      "certified_min_v2": 50,
+      "explicit_height_bound_at_a50": "n <= 2^(50 * 52) = 2^2600 (since r <= a + 1 and each q_i < 2^a)"
+    },
+    "regime_II_high_odd_power_dominant": {
+      "condition": "q_max(n) = p^e > 10^15 with p >= 3, e >= 2",
+      "elementary_catalan_free_proof": "Any single supplier x < p^e with p^e | (x+1) forces x = p^e - 1 = 2^a. For even e=2k, (p^k-1)(p^k+1)=2^a gives p^e=9 <= 10^15; for odd e>=3, (p^e-1)/(p-1) > 1 is odd and divides 2^a, contradiction! Hence >= 2 distinct components supply p.",
+      "zsigmondy_cascade": "p^e + 1 has a primitive prime divisor q* == 1 (mod 2e) (for p^e > 10^15, never 2^3+1=9), forcing another component q*^f in n."
+    },
+    "regime_III_large_prime_tail": {
+      "condition": "q_max(n) = P^1 > 10^15 (odd prime P with exponent 1)",
+      "structural_lock": "P | (x + 1) for at least one component x, and P + 1 = 2^s * u injects v_2(P+1) >= 1 into the 2-adic budget K = a + 1."
+    }
+  },
+  "direction_4_core_growth_and_nestedness": {
+    "monotone_inclusion_C9_subset_C12_subset_C14_subset_C15": true,
+    "resurrected_elements_le_1e9_at_B_1e15": 1538,
+    "distinct_odd_bases_in_C1e15": 1571,
+    "dyadic_root_reachable_odd_bases_in_C1e15": 1571,
+    "unreachable_odd_bases_in_C1e15": 0,
+    "scaling_table": [
+      {
+        "B": 10000000,
+        "core_size": 132,
+        "core_over_sqrt_B": 0.04174207,
+        "log_C_over_log_B": 0.30294,
+        "interval_log_slope": null
+      },
+      {
+        "B": 1000000000,
+        "core_size": 511,
+        "core_over_sqrt_B": 0.01615924,
+        "log_C_over_log_B": 0.30094,
+        "interval_log_slope": 0.29392
+      },
+      {
+        "B": 1000000000000,
+        "core_size": 1283,
+        "core_over_sqrt_B": 0.001283,
+        "log_C_over_log_B": 0.25902,
+        "interval_log_slope": 0.13327
+      },
+      {
+        "B": 100000000000000,
+        "core_size": 2033,
+        "core_over_sqrt_B": 0.0002033,
+        "log_C_over_log_B": 0.2363,
+        "interval_log_slope": 0.09996
+      },
+      {
+        "B": 1000000000000000,
+        "core_size": 2567,
+        "core_over_sqrt_B": 8.118e-05,
+        "log_C_over_log_B": 0.2273,
+        "interval_log_slope": 0.10129
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+[/home/user/data/seg_1e16.txt] P2=53 ODD=3016 distinct_primes=1891 exact_max_s_ub=3
+  s=1 (38.5452s, nodes=452131): sols=5
+    FOUND: s=1 n=6 a=1 [3^1]
+    FOUND: s=1 n=90 a=1 [3^2*5^1]
+    FOUND: s=1 n=60 a=2 [3^1*5^1]
+    FOUND: s=1 n=87360 a=6 [3^1*5^1*7^1*13^1]
+    FOUND: s=1 n=146361946186458562560000 a=18 [3^1*5^4*7^1*11^1*13^1*19^1*37^1*79^1*109^1*157^1*313^1]
+  s=2 (0.000386133s, nodes=53): sols=0
+  s=3 (0.000266972s, nodes=53): sols=0
+Total time: 38.5526s
