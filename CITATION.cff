@@ -7,6 +7,11 @@ authors:
     given-names: "Nawaf"
     alias: "Epiqplayz"
 repository-code: "https://github.com/Epiqplayz/erdos-1052-unitary-perfect-obstructions"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24767217"
+    description: "Zenodo archive DOI"
+doi: "10.5281/zenodo.24767217"
 version: "1.0.0"
 date-released: "2026-12-02"
 license: MIT
