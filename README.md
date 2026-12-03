@@ -1,5 +1,5 @@
 # Structural Obstructions, Spectral Valuation Dynamics, Exact Box Classifications to $10^{16}$, and Unconditional $\omega(n) \ge 14$ for Unitary Perfect Numbers (Erdős Problem #1052)
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24767217.svg)](https://doi.org/10.5281/zenodo.24767217)
 **Author:** Nawaf Mujtaba  
 **Problem Status:** Erdős Problem #1052 (*Are there finitely many unitary perfect numbers?*, https://www.erdosproblems.com/1052, OEIS `A002827`) remains **OPEN**. This repository presents independently verifiable unconditional structural theorems, exact integer-certified computational records, zero-trust Farkas dual certificates, and Lean 4 formalizations, with all refuted and unverified exploratory claims excluded.
 
